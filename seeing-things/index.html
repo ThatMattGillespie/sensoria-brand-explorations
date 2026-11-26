@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Seeing Things · Sensoria</title>
+<meta name="description" content="Seeing Things: Frontier Phenomenology at Miami Art Week. An evening with two psychedelics science has never mapped.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&family=Funnel+Sans:ital,wght@0,300..800;1,300..800&family=Fragment+Mono&display=swap">
+<style>
+/* Seeing Things: event microsite for art.sensoriaresearch.org.
+   System: round 10A (Funnel Display / Funnel Sans / Fragment Mono; paper #F2ECE2, ink teal #05272B, white #FEFEFE;
+   crisp turquoise + amber fringe on display type; scale 13 / 17 / 21 / 28 / 56 / 88 / 136).
+   Structure: 8D Journey's scroll techniques (pinned depth hero, horizontal track, marquee) inside 9A Statement's
+   calm frame (huge type, words that light on scroll, a photo that opens to full width, no cards).
+   The one extra idea: the display type's colour fringe widens while you scroll fast. You are, briefly, seeing things. */
+:root {
+  --paper: #F2ECE2; --paper-2: #E9E1D3; --ink: #05272B; --ink-2: rgba(5,39,43,.72); --white: #FEFEFE;
+  --turq: rgba(64,224,208,.6); --amber: rgba(255,190,110,.65);
+  --ab: 1.5px; /* fringe offset, raised by scroll speed */
+  --gut: max(24px, calc((100vw - 1200px) / 2));
+  --hd: 64px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--paper); color: var(--ink); font: 400 17px/1.55 "Funnel Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+.wrap { padding: 0 var(--gut); }
+.k { font: 400 13px/1.3 "Fragment Mono", monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+.d { font-family: "Funnel Display", sans-serif; font-weight: 400; letter-spacing: -.04em; }
+.fr { text-shadow: calc(var(--ab) * -1) 0 var(--turq), var(--ab) 0 var(--amber); }
+.dark .fr { text-shadow: calc(var(--ab) * -1) 0 rgba(64,224,208,.65), var(--ab) 0 rgba(255,210,141,.6); }
+.btn { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 24px; border-radius: 2px; background: var(--ink); color: var(--white); font: 500 17px "Funnel Sans", sans-serif; text-decoration: none; transition: background .25s, transform .3s cubic-bezier(.3,1.5,.5,1); }
+.btn:hover { background: #0B3A40; } .btn:active { transform: scale(.97); }
+.btn .ar { transition: transform .3s; } .btn:hover .ar { transform: translateX(4px); }
+.lnk { font: 500 17px "Funnel Sans", sans-serif; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.dark .btn { background: var(--white); color: var(--ink); } .dark .btn:hover { background: #E8F7F5; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.skip { position: absolute; left: 16px; top: -60px; z-index: 100; background: var(--ink); color: var(--white); padding: 10px 14px; } .skip:focus { top: 12px; }
+
+/* header */
+.hd { position: fixed; inset: 0 0 auto; z-index: 50; height: var(--hd); display: flex; align-items: center; justify-content: space-between; padding: 0 var(--gut); transition: background .3s, color .3s; }
+.hd.solid { background: rgba(242,236,226,.92); backdrop-filter: blur(10px); }
+.hd .logo { height: 18px; filter: brightness(0) saturate(100%) invert(11%) sepia(33%) saturate(1800%) hue-rotate(147deg) brightness(92%); }
+.hd nav { display: flex; align-items: center; gap: 28px; }
+.hd nav a.t { font: 500 15px "Funnel Sans", sans-serif; text-decoration: none; }
+.hd .btn { height: 40px; padding: 0 18px; font-size: 15px; }
+
+/* 1 · hero: pinned, the collage pulls apart as you scroll (8D) */
+.hero { position: relative; height: 230vh; }
+.pin { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.hero .pin { display: grid; grid-template-columns: 6fr 6fr; align-items: center; gap: 24px; padding: var(--hd) var(--gut) 0; }
+.hero-copy { position: relative; z-index: 5; }
+.hero h1 { font-size: clamp(76px, 11.4vw, 176px); line-height: .84; letter-spacing: -.055em; margin: 22px 0 30px; }
+.hero h1 span { display: block; }
+.hero .lede { font: 400 clamp(21px, 1.9vw, 28px)/1.22 "Funnel Sans", sans-serif; max-width: 21ch; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 26px; font: 500 15px "Funnel Sans", sans-serif; }
+.meta span + span::before { content: "·"; margin-right: 22px; color: var(--ink-2); }
+.hero .acts { display: flex; align-items: center; gap: 28px; margin-top: 32px; }
+.stage { position: relative; height: min(84vh, 780px); }
+.plane { position: absolute; inset: 0; transform: scale(calc(1 + var(--p, 0) * var(--z))); opacity: calc(1 - var(--p, 0) * var(--f)); transform-origin: 50% 50%; will-change: transform, opacity; pointer-events: none; }
+.stk { position: absolute; filter: drop-shadow(0 18px 22px rgba(5,39,43,.2)); }
+.cue { position: absolute; left: 50%; bottom: 22px; translate: -50% 0; opacity: calc(1 - var(--p, 0) * 5); }
+.cue::after { content: ""; display: block; width: 1px; height: 28px; margin: 8px auto 0; background: var(--ink-2); animation: cue 1.8s ease-in-out infinite; transform-origin: top; }
+@keyframes cue { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
+
+/* 2 · the sentence lights word by word (9A), on the teal ground */
+.dark { background: var(--ink); color: var(--white); }
+.dark .k { color: rgba(254,254,254,.66); }
+.sent { position: relative; height: 240vh; }
+.sent .pin { display: flex; flex-direction: column; justify-content: center; padding: var(--hd) var(--gut) 0; }
+.sent p.big { font-size: clamp(44px, 5.4vw, 88px); line-height: 1; letter-spacing: -.045em; max-width: 19ch; margin-top: 26px; text-wrap: balance; }
+.w { color: rgba(254,254,254,.14); transition: color .35s; } .w.on { color: var(--white); }
+.sent .two { margin-top: 48px; display: flex; align-items: baseline; gap: 28px; opacity: 0; translate: 0 18px; transition: opacity .6s, translate .6s cubic-bezier(.2,.7,.2,1); }
+.sent.done .two { opacity: 1; translate: 0 0; }
+.two b { font: 400 clamp(44px, 4.4vw, 68px)/1 "Funnel Display", sans-serif; letter-spacing: -.04em; }
+.two p { max-width: 36ch; color: rgba(254,254,254,.84); font-size: 21px; line-height: 1.4; }
+
+/* 3 · chapters */
+.ch { padding-top: 152px; padding-bottom: 40px; position: relative; }
+.ch-head { display: grid; grid-template-columns: auto 1fr; gap: 0 40px; align-items: end; }
+.ch-num { font: 400 clamp(120px, 15vw, 232px)/.78 "Funnel Display", sans-serif; letter-spacing: -.07em; }
+.ch-head h2 { font-size: clamp(56px, 7.4vw, 120px); line-height: .9; letter-spacing: -.05em; }
+.ch-head .k { grid-column: 2; margin-top: 18px; }
+.ch-head .k i { font-family: "Funnel Sans", sans-serif; font-style: italic; text-transform: none; letter-spacing: 0; font-size: 15px; color: var(--ink); }
+.open { position: relative; margin-top: 72px; height: min(80vh, 800px); --e: 0; }
+.open .ph { position: absolute; inset: 0; overflow: hidden; background: var(--paper-2); clip-path: inset(0 calc((1 - var(--e)) * var(--gut)) round calc((1 - var(--e)) * 4px)); }
+.open img { width: 100%; height: 100%; object-fit: cover; transform: scale(calc(1.12 - var(--e) * .12)); }
+.open .ph.warm { background: linear-gradient(#EFE2CF 0%, #EDE0CB 62%, #E3D4BD 100%); }
+.open img.contain { object-fit: contain; -webkit-mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent), linear-gradient(transparent, #000 10%, #000 90%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent), linear-gradient(transparent, #000 10%, #000 90%, transparent); mask-composite: intersect; }
+.cap { font: 13px/1.4 "Funnel Sans", sans-serif; color: var(--ink-2); margin-top: 14px; }
+.cap b { font-weight: 500; color: var(--ink); margin-right: 8px; }
+.dark .cap { color: rgba(254,254,254,.66); } .dark .cap b { color: var(--white); }
+.ch-body { display: grid; grid-template-columns: 5fr 7fr; gap: 72px; margin-top: 96px; align-items: start; }
+.ch-body h3 { font-size: clamp(36px, 3.4vw, 56px); line-height: 1; letter-spacing: -.035em; max-width: 13ch; }
+.ch-body .txt p { font-size: 21px; line-height: 1.5; max-width: 40ch; }
+.ch-body .txt p + p { margin-top: 18px; }
+.night { margin-top: 36px; padding-top: 18px; border-top: 1px solid rgba(5,39,43,.2); font-size: 17px; max-width: 44ch; }
+.dark .night { border-color: rgba(254,254,254,.24); }
+.night b { font-weight: 600; }
+.src { display: inline-block; font: 13px "Fragment Mono", monospace; color: #9A5B10; background: rgba(255,190,110,.18); padding: 1px 6px; border-radius: 2px; }
+.dark .src { color: #FFD28D; background: rgba(255,210,141,.12); }
+.plates { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 120px; }
+.plate { position: relative; }
+.plate .im { aspect-ratio: 4 / 5; display: grid; place-items: center; background: var(--paper-2); border-radius: 2px; overflow: hidden; }
+.dark .plate .im { background: #0B3439; }
+.plate .im img { max-height: 86%; max-width: 82%; object-fit: contain; filter: drop-shadow(0 18px 22px rgba(5,39,43,.22)); transition: transform .6s cubic-bezier(.3,1.4,.5,1); }
+.marks .im { display: block; padding: 48px 44px; }
+.marks dl { display: grid; gap: 26px; height: 100%; align-content: center; }
+.marks dd { font: 400 clamp(22px, 2vw, 30px)/1.15 "Funnel Display", sans-serif; letter-spacing: -.02em; margin-top: 6px; }
+.plate:hover .im img { transform: scale(1.05) rotate(-2deg); }
+
+/* the little people walk across the chapter as you scroll */
+.walkers { position: relative; height: 160px; margin-top: 64px; overflow: hidden; }
+.walkers img { position: absolute; bottom: 0; height: 150px; width: auto; left: 0; transform: translateX(calc(var(--w, 0) * (100vw - 200px) - 10%)); filter: drop-shadow(0 10px 12px rgba(5,39,43,.2)); }
+
+/* chapter 02 on teal, the mirror */
+.ch.dark { padding-bottom: 152px; }
+.mirror { position: relative; margin-top: 72px; display: grid; grid-template-columns: 7fr 5fr; gap: 64px; align-items: center; }
+.mirror .glass { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #0B3439; border-radius: 2px; }
+.mirror .glass img { width: 100%; height: 100%; object-fit: cover; clip-path: inset(100% 0 0 0); transform: scale(1.12); transition: clip-path 1.3s cubic-bezier(.7,0,.2,1), transform 1.8s cubic-bezier(.2,.7,.2,1); }
+.mirror .glass.in img { clip-path: inset(0); transform: none; }
+.reflect { display: grid; place-items: end center; height: 100%; }
+.reflect img { width: 78%; -webkit-box-reflect: below 0 linear-gradient(transparent 52%, rgba(255,255,255,.28)); transform: scaleX(calc(1 - var(--m, 0) * 2)); transition: transform .9s cubic-bezier(.6,0,.2,1); filter: drop-shadow(0 18px 22px rgba(0,0,0,.35)); }
+.reflect-wrap { height: 560px; padding-bottom: 200px; }
+
+/* 4 · the evening, travelling sideways (8D) */
+.eve { position: relative; }
+.eve .pin { display: flex; flex-direction: column; justify-content: center; gap: 40px; padding-top: var(--hd); }
+.eve-head { display: grid; grid-template-columns: 7fr 5fr; gap: 64px; align-items: end; }
+.eve-head h2 { font-size: clamp(56px, 7vw, 112px); line-height: .9; letter-spacing: -.05em; }
+.eve-head p { font-size: 21px; color: var(--ink-2); max-width: 32ch; }
+.track { display: flex; gap: 28px; width: max-content; padding: 0 var(--gut); will-change: transform; }
+.slot { width: min(460px, 36vw); flex: none; }
+.slot .im { aspect-ratio: 4 / 3; overflow: hidden; border-radius: 2px; background: var(--paper-2); }
+.slot .im img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.slot:hover .im img { transform: scale(1.04); }
+.slot .t { display: flex; align-items: baseline; justify-content: space-between; margin-top: 18px; }
+.slot .t b { font: 400 56px/1 "Funnel Display", sans-serif; letter-spacing: -.045em; }
+.slot .t span { font: 13px "Fragment Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.slot h3 { font: 400 28px/1.1 "Funnel Display", sans-serif; letter-spacing: -.02em; margin-top: 10px; }
+.slot p { color: var(--ink-2); margin-top: 8px; max-width: 36ch; }
+.rail { position: relative; height: 2px; background: rgba(5,39,43,.1); margin: 0 var(--gut); }
+.rail b { position: absolute; inset: 0 auto 0 0; width: calc(var(--p, 0) * 100%); background: var(--ink); }
+
+/* 5 · marquee */
+.band { padding: 64px 0; overflow: hidden; border-top: 1px solid rgba(5,39,43,.14); border-bottom: 1px solid rgba(5,39,43,.14); }
+.band-row { display: flex; align-items: center; gap: 44px; width: max-content; animation: mq 40s linear infinite; }
+.band:hover .band-row { animation-play-state: paused; }
+.band-row span { font: 400 clamp(40px, 4.6vw, 72px)/1 "Funnel Display", sans-serif; letter-spacing: -.04em; white-space: nowrap; }
+.band-row img { height: 84px; width: auto; filter: drop-shadow(0 8px 10px rgba(5,39,43,.2)); }
+@keyframes mq { to { transform: translateX(-50%); } }
+
+/* 6 · also on the night: the uniform (small, at the end) */
+.uni { padding-top: 136px; padding-bottom: 40px; display: grid; grid-template-columns: 5fr 7fr; gap: 72px; align-items: center; }
+.uni .coat { position: relative; height: 520px; display: grid; place-items: center; }
+.uni .coat img { height: 100%; width: auto; filter: drop-shadow(0 22px 26px rgba(5,39,43,.22)); transition: transform .7s cubic-bezier(.3,1.4,.5,1); }
+.uni .coat:hover img { transform: rotate(-3deg) scale(1.03); }
+.uni h2 { font-size: clamp(40px, 4.4vw, 64px); line-height: .98; letter-spacing: -.04em; max-width: 14ch; margin-top: 18px; }
+.uni p { font-size: 21px; max-width: 40ch; margin-top: 22px; }
+.artists { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.artists li { list-style: none; font: 500 15px "Funnel Sans", sans-serif; padding: 8px 14px; border-radius: 40px; box-shadow: inset 0 0 0 1px rgba(5,39,43,.3); }
+.artists li.tbc { color: var(--ink-2); box-shadow: inset 0 0 0 1px rgba(5,39,43,.16); }
+
+/* 7 · close */
+.close { padding-top: 168px; padding-bottom: 136px; }
+.close h2 { font-size: clamp(64px, 10vw, 160px); line-height: .86; letter-spacing: -.055em; max-width: 9ch; }
+.close-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 64px; margin-top: 56px; align-items: end; }
+.close-grid p { font-size: 21px; max-width: 34ch; }
+.close .acts { display: flex; align-items: center; gap: 28px; }
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: 96px; padding-top: 28px; border-top: 1px solid rgba(5,39,43,.2); }
+.facts dd { margin-top: 6px; font-size: 19px; }
+
+footer { padding: 40px var(--gut) 48px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 40px; font-size: 15px; color: rgba(254,254,254,.8); }
+footer .logo { height: 16px; }
+footer a { color: var(--white); }
+
+/* draft marker, for review only */
+.draft { position: fixed; left: 16px; bottom: 16px; z-index: 60; font: 12px/1.4 "Fragment Mono", monospace; background: #9A5B10; color: #fff; padding: 7px 10px; border-radius: 2px; }
+
+/* reveals */
+.rv { opacity: 0; translate: 0 24px; transition: opacity .48s ease, translate .48s cubic-bezier(.2,.7,.2,1); }
+.rv.in { opacity: 1; translate: 0 0; }
+
+/* flat version: phones and reduced motion */
+html.flat .hero, html.flat .sent, html.flat .eve { height: auto !important; }
+html.flat .pin { position: relative; height: auto; overflow: visible; }
+html.flat .hero .pin { grid-template-columns: 1fr; padding-top: calc(var(--hd) + 32px); padding-bottom: 40px; }
+html.flat .stage { height: 110vw; max-height: 560px; }
+html.flat .plane { transform: none; opacity: 1; }
+html.flat .cue { display: none; }
+html.flat .sent .pin { padding: 120px var(--gut); }
+html.flat .eve .pin { padding: 120px 0 40px; }
+html.flat .track { width: auto; overflow-x: auto; scroll-snap-type: x mandatory; transform: none !important; padding-bottom: 16px; }
+html.flat .slot { scroll-snap-align: start; width: 78vw; }
+html.flat .rail { display: none; }
+html.flat .open { --e: 1 !important; height: 70vw; }
+@media (max-width: 900px) {
+  .hd nav a.t { display: none; }
+  .ch-head { grid-template-columns: 1fr; } .ch-head .k { grid-column: 1; }
+  .ch-body, .mirror, .eve-head, .uni, .close-grid, .plates { grid-template-columns: 1fr; gap: 32px; }
+  .ch { padding-top: 104px; } .plates { margin-top: 64px; }
+  .reflect-wrap { height: 420px; padding-bottom: 140px; }
+  .uni .coat { height: 360px; }
+  .facts { grid-template-columns: 1fr 1fr; }
+  .walkers img { height: 100px; } .walkers { height: 110px; }
+  .marks .im { aspect-ratio: auto; padding: 32px 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .band-row { animation: none; flex-wrap: wrap; width: auto; padding: 0 var(--gut); } .band-row > :nth-child(n+9) { display: none; }
+  .rv { opacity: 1; translate: none; transition: none; }
+  .mirror .glass img { clip-path: none; transform: none; transition: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hd" id="hd">
+  <a href="https://sensoriaresearch.org" aria-label="Sensoria Research"><img class="logo" src="media/sensoria-logo.png" alt="Sensoria"></a>
+  <nav aria-label="Page"><a class="t" href="#studies">The studies</a><a class="t" href="#evening">The evening</a><a class="btn" href="#rsvp">RSVP</a></nav>
+</header>
+
+<main id="main">
+  <!-- 1 · Hero -->
+  <section class="hero" id="hero" data-scrub>
+    <div class="pin">
+      <div class="hero-copy">
+        <p class="k">Frontier Phenomenology @ Miami Art Week</p>
+        <h1 class="d fr"><span>Seeing</span><span>Things</span></h1>
+        <p class="lede">An evening with two psychedelics science has never mapped.</p>
+        <p class="meta"><span>Sunday, December 6</span><span>From 6 pm</span><span>Air Mia, Miami</span></p>
+        <div class="acts"><a class="btn" href="#rsvp">RSVP <span class="ar">→</span></a><a class="lnk" href="#evening">What happens on the night</a></div>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <div class="plane" style="--z:.1;--f:.2"><img class="stk" src="media/boophone-flower.png" alt="" style="right:2%;top:2%;width:40%"></div>
+        <div class="plane" style="--z:.6;--f:.8"><img class="stk" src="media/lanmaoa-specimen.png" alt="" style="left:6%;top:16%;width:50%"></div>
+        <div class="plane" style="--z:1.3;--f:1.2"><img class="stk" src="media/hand-mirror.png" alt="" style="right:4%;bottom:6%;width:42%"></div>
+        <div class="plane" style="--z:2.4;--f:1.6"><img class="stk" src="media/figurines.png" alt="" style="left:2%;bottom:2%;width:56%"></div>
+      </div>
+      <div class="cue k">Scroll</div>
+    </div>
+  </section>
+
+  <!-- 2 · Sentence -->
+  <section class="sent dark" id="why" data-scrub>
+    <div class="pin">
+      <p class="k">Frontier Phenomenology</p>
+      <p class="big d" data-words>Most of what science knows about psychedelics comes from a handful of substances. Hundreds more have never been studied.</p>
+      <div class="two"><b class="d fr">Sensoria is starting with two.</b><p>For one night, meet the researchers about to study them and hear what people have reported. Then stay for the party.</p></div>
+    </div>
+  </section>
+
+  <!-- 3 · Chapter 01 -->
+  <section class="ch wrap" id="studies">
+    <div class="ch-head rv">
+      <span class="ch-num d fr">01</span>
+      <h2 class="d">The little people</h2>
+      <p class="k"><i>Lanmaoa asiatica</i> &nbsp;·&nbsp; Yunnan, China</p>
+    </div>
+  </section>
+  <div class="open" id="open1"><div class="ph warm"><img class="contain" src="media/lanmaoa-scientists.jpg" alt="A rose-red wild bolete with yellow pores, with tiny scientist figurines in lab coats climbing and measuring it"></div></div>
+  <section class="wrap">
+    <p class="cap"><b>Fig. 1</b>Field team, to scale. Illustration.</p>
+    <div class="ch-body">
+      <h3 class="d rv">A mushroom known for visions of tiny people</h3>
+      <div class="txt rv">
+        <p>In southwest China, a wild bolete with a rose-red cap and yellow pores is a familiar sight in markets. It is also known for something stranger: people report seeing crowds of tiny people, on tables, on walls, at their feet. <span class="src">source: case reports</span></p>
+        <p>The species was only formally described in <span class="src">year, source</span>. What it does to perception, and why so many people report the same vision, has never been mapped.</p>
+        <p class="night"><b>On the night:</b> the research team on how the study will work, from fieldwork in Yunnan to the lab. <span class="src">speakers TBC</span></p>
+      </div>
+    </div>
+    <div class="plates">
+      <figure class="plate rv"><div class="im"><img src="media/lanmaoa-specimen.png" alt="A single Lanmaoa asiatica bolete"></div><figcaption class="cap"><b>Fig. 2</b><i>Lanmaoa asiatica</i>. Rose-red cap, yellow pores, stem flushed red toward the base.</figcaption></figure>
+      <figure class="plate marks rv"><div class="im"><dl><div><dt class="k">Cap</dt><dd>Dusty rose to brick red, matte</dd></div><div><dt class="k">Underside</dt><dd>Lemon-yellow pores, no gills</dd></div><div><dt class="k">Stem</dt><dd>Yellow at the top, flushing red toward a swollen base</dd></div><div><dt class="k">Flesh</dt><dd>Pale yellow, bruising blue where cut</dd></div><div><dt class="k">Habitat</dt><dd>Under Yunnan pine, southwest China</dd></div></dl></div><figcaption class="cap"><b>Fig. 3</b>Field marks. <span class="src">to check with the research team</span></figcaption></figure>
+    </div>
+    <div class="walkers" aria-hidden="true"><img src="media/figurines.png" alt=""></div>
+  </section>
+
+  <!-- 3 · Chapter 02 -->
+  <section class="ch dark" id="mirror">
+    <div class="wrap">
+      <div class="ch-head rv">
+        <span class="ch-num d fr">02</span>
+        <h2 class="d fr">The mirror</h2>
+        <p class="k"><i style="color:#FEFEFE">Boophone disticha</i> &nbsp;·&nbsp; Southern Africa</p>
+      </div>
+      <div class="mirror">
+        <div class="glass" id="glass"><img src="media/boophone-mirror.jpg" alt="An antique hand mirror reflecting a spherical pink-red Boophone flower head"></div>
+        <div class="txt rv">
+          <h3 class="d" style="font-size:clamp(36px,3.4vw,56px);line-height:1;letter-spacing:-.035em;max-width:13ch">A bulb used to call on the ancestors</h3>
+          <p style="font-size:21px;margin-top:24px;max-width:40ch">Across Southern Africa, healers use the bulb of <i>Boophone disticha</i> to contact ancestral spirits. Some describe visions that appear in mirrors. <span class="src">Eli's account, with permission</span></p>
+          <p style="font-size:21px;margin-top:18px;max-width:40ch">Almost nothing is known about how it affects consciousness and the brain.</p>
+          <p class="night"><b>On the night:</b> photographs and notes from fieldwork in the highlands of Lesotho, by E.S. Elster.</p>
+        </div>
+      </div>
+      <div class="plates">
+        <figure class="plate rv"><div class="im"><img src="media/boophone-plant.png" alt="A Boophone disticha plant: a papery bulb and a fan of grey-green leaves"></div><figcaption class="cap"><b>Fig. 4</b><i>Boophone disticha</i>. A fan of leaves from a papery bulb that sits above the ground.</figcaption></figure>
+        <figure class="plate" id="refl"><div class="im reflect-wrap"><div class="reflect"><img src="media/boophone-flower.png" alt="The spherical flower head of Boophone disticha, mirrored"></div></div><figcaption class="cap"><b>Fig. 5</b>The flower head, a sphere of slender red flowers. And its reflection.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · The evening -->
+  <section class="eve" id="evening" data-scrub>
+    <div class="pin">
+      <div class="eve-head wrap"><h2 class="d fr">The evening</h2><p>One night at Air Mia: a house, a backyard and a nightclub. Keep scrolling. <span class="src">times are a draft</span></p></div>
+      <div class="track" id="track">
+        <article class="slot"><div class="im"><img src="media/ph-hug.jpg" alt="Guests greeting each other at a Sensoria event"></div><div class="t"><b class="d">6 pm</b><span>The house</span></div><h3>Arrive</h3><p>Meet the artists and the research team.</p></article>
+        <article class="slot"><div class="im"><img src="media/ph-audience.jpg" alt="An audience listening to a talk"></div><div class="t"><b class="d">7 pm</b><span>The backyard</span></div><h3>Talks</h3><p>The two studies, and guest speakers to be announced. Artists paint while the talks run.</p></article>
+        <article class="slot"><div class="im"><img src="media/ph-installation.jpg" alt="An art installation at a Sensoria event"></div><div class="t"><b class="d">9 pm</b><span>The backyard</span></div><h3>The reveal</h3><p>A first look at the evening's work.</p></article>
+        <article class="slot"><div class="im"><img src="media/ph-conclave.jpg" alt="Lights and music at night"></div><div class="t"><b class="d">9:15</b><span>The nightclub</span></div><h3>Until late</h3><p>The nightclub opens. DJs to be announced.</p></article>
+      </div>
+      <div class="rail"><b></b></div>
+    </div>
+  </section>
+
+  <div class="band" aria-hidden="true"><div class="band-row">
+    <span>Seeing Things</span><img src="media/lanmaoa-specimen.png" alt=""><span>Miami Art Week</span><img src="media/hand-mirror.png" alt=""><span>Free for members</span><img src="media/boophone-flower.png" alt=""><span>December 6</span><img src="media/figurines.png" alt="">
+    <span>Seeing Things</span><img src="media/lanmaoa-specimen.png" alt=""><span>Miami Art Week</span><img src="media/hand-mirror.png" alt=""><span>Free for members</span><img src="media/boophone-flower.png" alt=""><span>December 6</span><img src="media/figurines.png" alt="">
+  </div></div>
+
+  <!-- 6 · Also on the night -->
+  <section class="uni wrap" id="uniform">
+    <div class="coat rv"><img src="media/labcoat-tiny.png" alt="A white lab coat with tiny scientist figurines on its shoulder and pocket"></div>
+    <div class="rv">
+      <p class="k">Also on the night</p>
+      <h2 class="d">Frontier phenomenology needs a uniform</h2>
+      <p>Artists begin painting a white lab coat live: the first public look at Labcoat #8.</p>
+      <ul class="artists"><li class="tbc">Alex Grey</li><li class="tbc">Allyson Grey</li><li class="tbc">Android Jones</li><li class="tbc">Thumpah Lee</li></ul>
+    </div>
+  </section>
+
+  <!-- 7 · Close -->
+  <section class="close wrap" id="rsvp">
+    <h2 class="d fr rv">Come see for yourself.</h2>
+    <div class="close-grid">
+      <p class="rv">Free for Sensoria members. Space is limited to about 100 guests. The address is sent after you RSVP. Lab coats welcome.</p>
+      <div class="acts rv"><a class="btn" href="#">RSVP <span class="ar">→</span></a><a class="lnk" href="https://sensoriaresearch.org">Become a member</a></div>
+    </div>
+    <dl class="facts rv">
+      <div><dt class="k">When</dt><dd>Sunday, December 6</dd></div>
+      <div><dt class="k">Doors</dt><dd>6 pm until late</dd></div>
+      <div><dt class="k">Where</dt><dd>Air Mia, Miami</dd></div>
+      <div><dt class="k">Entry</dt><dd>Free for members</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer class="dark">
+  <img class="logo" src="media/sensoria-logo.png" alt="Sensoria">
+  <span>Seeing Things is hosted by Sensoria Research. An evening of talks, art and music. No substances are provided or used at this event.</span>
+  <a href="https://sensoriaresearch.org">sensoriaresearch.org</a>
+</footer>
+<div class="draft">Draft · date, times, speakers and sources to confirm</div>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const small = matchMedia('(max-width: 900px)');
+  const flat = () => reduce || small.matches;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  // progress through a tall pinned section (0 at its top, 1 when its end reaches the bottom)
+  const pinP = (el) => { const r = el.getBoundingClientRect(), t = el.offsetHeight - innerHeight; return t > 0 ? clamp(-r.top / t) : 0; };
+  // progress of an element passing through the viewport (0 entering at the bottom, 1 leaving at the top)
+  const pass = (el) => { const r = el.getBoundingClientRect(); return clamp((innerHeight - r.top) / (innerHeight + r.height)); };
+
+  // split sentences into words
+  document.querySelectorAll('[data-words]').forEach((p) => { p.innerHTML = p.textContent.trim().split(/\s+/).map((w) => `<span class="w">${w}</span>`).join(' '); });
+
+  const hd = document.getElementById('hd');
+  const hero = document.getElementById('hero'), sent = document.getElementById('why'), words = [...sent.querySelectorAll('.w')];
+  const open1 = document.getElementById('open1');
+  const eve = document.getElementById('evening'), track = document.getElementById('track');
+  const walkers = document.querySelector('.walkers'), refl = document.getElementById('refl');
+
+  const layout = () => {
+    root.classList.toggle('flat', flat());
+    eve.style.height = flat() ? '' : `${innerHeight + Math.max(0, track.scrollWidth - innerWidth) + innerHeight * .25}px`;
+  };
+
+  let lastY = scrollY, ab = 1.5, raf = 0;
+  const update = () => {
+    raf = 0;
+    const f = flat();
+    hd.classList.toggle('solid', scrollY > 40);
+    hero.style.setProperty('--p', f ? 0 : pinP(hero).toFixed(4));
+    const sp = f ? 1 : pinP(sent), lit = Math.round(clamp(sp / .6) * words.length);
+    words.forEach((w, i) => w.classList.toggle('on', i < lit)); sent.classList.toggle('done', f || sp > .66);
+    open1.style.setProperty('--e', f ? 1 : clamp((pass(open1) - .15) / .35).toFixed(3));
+    const ep = f ? 0 : pinP(eve);
+    eve.style.setProperty('--p', ep.toFixed(4));
+    if (!f) track.style.transform = `translate3d(${(-ep * Math.max(0, track.scrollWidth - innerWidth)).toFixed(1)}px,0,0)`;
+    walkers.style.setProperty('--w', pass(walkers).toFixed(3));
+    refl.style.setProperty('--m', pass(refl) > .45 ? 1 : 0);
+    // seeing things: the fringe widens with scroll speed, then settles
+    if (!reduce) { const v = Math.abs(scrollY - lastY); lastY = scrollY; ab = Math.max(1.5, Math.min(9, ab * .82 + v * .09)); root.style.setProperty('--ab', ab.toFixed(2) + 'px'); if (ab > 1.6) raf = requestAnimationFrame(update); }
+  };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+  addEventListener('resize', () => { layout(); update(); });
+  small.addEventListener('change', () => { layout(); update(); });
+
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
+  document.querySelectorAll('.rv, #glass').forEach((el) => io.observe(el));
+
+  layout(); update();
+  if (document.fonts) document.fonts.ready.then(() => { layout(); update(); });
+  addEventListener('load', () => { layout(); update(); });
+})();
+</script>
+</body>
+</html>
