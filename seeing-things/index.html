@@ -54,12 +54,16 @@ a { color: inherit; }
 .pin { position: sticky; top: 0; height: 100vh; overflow: hidden; }
 .hero .pin { display: grid; grid-template-columns: 6fr 6fr; align-items: center; gap: 24px; padding: var(--hd) var(--gut) 0; }
 .hero-copy { position: relative; z-index: 5; }
-.hero h1 { font-size: clamp(76px, 11.4vw, 176px); line-height: .84; letter-spacing: -.055em; margin: 22px 0 30px; }
+.hero h1 { font-size: clamp(76px, 10.4vw, 164px); line-height: .84; letter-spacing: -.055em; margin: 20px 0 26px; }
 .hero h1 span { display: block; }
 .hero .lede { font: 400 clamp(21px, 1.9vw, 28px)/1.22 "Funnel Sans", sans-serif; max-width: 21ch; }
+.when { display: flex; flex-wrap: wrap; gap: 16px 40px; margin-top: 32px; padding-top: 18px; border-top: 1.5px solid var(--ink); width: fit-content; max-width: 100%; }
+.when dd { font: 400 clamp(24px, 2.3vw, 34px)/1.05 "Funnel Display", sans-serif; letter-spacing: -.025em; margin-top: 8px; white-space: nowrap; }
+.when dt { color: var(--ink-2); }
 .meta { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 26px; font: 500 15px "Funnel Sans", sans-serif; }
 .meta span + span::before { content: "·"; margin-right: 22px; color: var(--ink-2); }
-.hero .acts { display: flex; align-items: center; gap: 28px; margin-top: 32px; }
+.hero .acts { display: flex; align-items: center; gap: 28px; margin-top: 30px; }
+.free { font: 500 15px "Funnel Sans", sans-serif; color: var(--ink-2); }
 .stage { position: relative; height: min(84vh, 780px); }
 .plane { position: absolute; inset: 0; transform: scale(calc(1 + var(--p, 0) * var(--z))); opacity: calc(1 - var(--p, 0) * var(--f)); transform-origin: 50% 50%; will-change: transform, opacity; pointer-events: none; }
 .stk { position: absolute; filter: drop-shadow(0 18px 22px rgba(5,39,43,.2)); }
@@ -85,6 +89,9 @@ a { color: inherit; }
 .ch-num { font: 400 clamp(120px, 15vw, 232px)/.78 "Funnel Display", sans-serif; letter-spacing: -.07em; }
 .ch-head h2 { font-size: clamp(56px, 7.4vw, 120px); line-height: .9; letter-spacing: -.05em; }
 .ch-head .k { grid-column: 2; margin-top: 18px; }
+.first { grid-column: 2; justify-self: start; margin-top: 22px; font: 500 15px/1 "Funnel Sans", sans-serif; padding: 11px 16px; border-radius: 2px; background: var(--ink); color: var(--white); }
+.first::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #40E0D0; margin-right: 10px; vertical-align: 1px; box-shadow: 0 0 0 3px rgba(64,224,208,.25); }
+.dark .first { background: var(--white); color: var(--ink); }
 .ch-head .k i { font-family: "Funnel Sans", sans-serif; font-style: italic; text-transform: none; letter-spacing: 0; font-size: 15px; color: var(--ink); }
 .open { position: relative; margin-top: 72px; height: min(80vh, 800px); --e: 0; }
 .open .ph { position: absolute; inset: 0; overflow: hidden; background: var(--paper-2); clip-path: inset(0 calc((1 - var(--e)) * var(--gut)) round calc((1 - var(--e)) * 4px)); }
@@ -200,7 +207,8 @@ html.flat .rail { display: none; }
 html.flat .open { --e: 1 !important; height: 70vw; }
 @media (max-width: 900px) {
   .hd nav a.t { display: none; }
-  .ch-head { grid-template-columns: 1fr; } .ch-head .k { grid-column: 1; }
+  .hero .acts { flex-wrap: wrap; gap: 14px 24px; } .free { order: 3; flex-basis: 100%; }
+  .ch-head { grid-template-columns: 1fr; } .ch-head .k, .first { grid-column: 1; }
   .ch-body, .mirror, .eve-head, .uni, .close-grid, .plates { grid-template-columns: 1fr; gap: 32px; }
   .ch { padding-top: 104px; } .plates { margin-top: 64px; }
   .reflect-wrap { height: 420px; padding-bottom: 140px; }
@@ -228,11 +236,11 @@ html.flat .open { --e: 1 !important; height: 70vw; }
   <section class="hero" id="hero" data-scrub>
     <div class="pin">
       <div class="hero-copy">
-        <p class="k">Frontier Phenomenology @ Miami Art Week</p>
+        <p class="k">An evening · Frontier Phenomenology @ Miami Art Week</p>
         <h1 class="d fr"><span>Seeing</span><span>Things</span></h1>
         <p class="lede">An evening with two psychedelics science has never mapped.</p>
-        <p class="meta"><span>Sunday, December 6</span><span>From 6 pm</span><span>Air Mia, Miami</span></p>
-        <div class="acts"><a class="btn" href="#rsvp">RSVP <span class="ar">→</span></a><a class="lnk" href="#evening">What happens on the night</a></div>
+        <dl class="when"><div><dt class="k">When</dt><dd>Sun, Dec 6 · 6 pm</dd></div><div><dt class="k">Where</dt><dd>Air Mia, Miami</dd></div></dl>
+        <div class="acts"><a class="btn" href="#rsvp">RSVP <span class="ar">→</span></a><span class="free">Free for Sensoria members</span><a class="lnk" href="#evening">The evening</a></div>
       </div>
       <div class="stage" aria-hidden="true">
         <div class="plane" style="--z:.1;--f:.2"><img class="stk" src="media/boophone-flower.png" alt="" style="right:2%;top:2%;width:40%"></div>
@@ -249,7 +257,7 @@ html.flat .open { --e: 1 !important; height: 70vw; }
     <div class="pin">
       <p class="k">Frontier Phenomenology</p>
       <p class="big d" data-words>Most of what science knows about psychedelics comes from a handful of substances. Hundreds more have never been studied.</p>
-      <div class="two"><b class="d fr">Sensoria is starting with two.</b><p>For one night, meet the researchers about to study them and hear what people have reported. Then stay for the party.</p></div>
+      <div class="two"><b class="d fr">Sensoria will be the first to map two of them.</b><p>Neither has ever been fully studied, anywhere in the world. For one night, meet the researchers about to do it and hear what people have reported. Then stay for the party.</p></div>
     </div>
   </section>
 
@@ -259,6 +267,7 @@ html.flat .open { --e: 1 !important; height: 70vw; }
       <span class="ch-num d fr">01</span>
       <h2 class="d">The little people</h2>
       <p class="k"><i>Lanmaoa asiatica</i> &nbsp;·&nbsp; Yunnan, China</p>
+      <p class="first">World first · The first full study of what it does to the mind</p>
     </div>
   </section>
   <div class="open" id="open1"><div class="ph warm"><img class="contain" src="media/lanmaoa-scientists.jpg" alt="A rose-red wild bolete with yellow pores, with tiny scientist figurines in lab coats climbing and measuring it"></div></div>
@@ -268,7 +277,7 @@ html.flat .open { --e: 1 !important; height: 70vw; }
       <h3 class="d rv">A mushroom known for visions of tiny people</h3>
       <div class="txt rv">
         <p>In southwest China, a wild bolete with a rose-red cap and yellow pores is a familiar sight in markets. It is also known for something stranger: people report seeing crowds of tiny people, on tables, on walls, at their feet. <span class="src">source: case reports</span></p>
-        <p>The species was only formally described in <span class="src">year, source</span>. What it does to perception, and why so many people report the same vision, has never been mapped.</p>
+        <p>The species was only formally described in <span class="src">year, source</span>. What it does to perception, and why so many people report the same vision, has never been mapped. Sensoria's study will be the first.</p>
         <p class="night"><b>On the night:</b> the research team on how the study will work, from fieldwork in Yunnan to the lab. <span class="src">speakers TBC</span></p>
       </div>
     </div>
@@ -286,13 +295,14 @@ html.flat .open { --e: 1 !important; height: 70vw; }
         <span class="ch-num d fr">02</span>
         <h2 class="d fr">The mirror</h2>
         <p class="k"><i style="color:#FEFEFE">Boophone disticha</i> &nbsp;·&nbsp; Southern Africa</p>
+        <p class="first">World first · The first full study of what it does to the mind</p>
       </div>
       <div class="mirror">
         <div class="glass" id="glass"><img src="media/boophone-mirror.jpg" alt="An antique hand mirror reflecting a spherical pink-red Boophone flower head"></div>
         <div class="txt rv">
           <h3 class="d" style="font-size:clamp(36px,3.4vw,56px);line-height:1;letter-spacing:-.035em;max-width:13ch">A bulb used to call on the ancestors</h3>
           <p style="font-size:21px;margin-top:24px;max-width:40ch">Across Southern Africa, healers use the bulb of <i>Boophone disticha</i> to contact ancestral spirits. Some describe visions that appear in mirrors. <span class="src">Eli's account, with permission</span></p>
-          <p style="font-size:21px;margin-top:18px;max-width:40ch">Almost nothing is known about how it affects consciousness and the brain.</p>
+          <p style="font-size:21px;margin-top:18px;max-width:40ch">Almost nothing is known about how it affects consciousness and the brain. Sensoria's study will be the first to measure it.</p>
           <p class="night"><b>On the night:</b> photographs and notes from fieldwork in the highlands of Lesotho, by E.S. Elster.</p>
         </div>
       </div>
