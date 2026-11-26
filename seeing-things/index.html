@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Seeing Things · Sensoria</title>
-<meta name="description" content="Seeing Things: Frontier Phenomenology at Miami Art Week. An evening with two psychedelics science has never mapped.">
+<meta name="description" content="Seeing Things: Frontier Phenomenology at Miami Art Week. An evening exploring two novel psychedelics that science has yet to map.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&family=Funnel+Sans:ital,wght@0,300..800;1,300..800&family=Fragment+Mono&display=swap">
@@ -56,7 +56,8 @@ a { color: inherit; }
 .hero-copy { position: relative; z-index: 5; }
 .hero h1 { font-size: clamp(76px, 10.4vw, 164px); line-height: .84; letter-spacing: -.055em; margin: 20px 0 26px; }
 .hero h1 span { display: block; }
-.hero .lede { font: 400 clamp(21px, 1.9vw, 28px)/1.22 "Funnel Sans", sans-serif; max-width: 21ch; }
+.eyebrow { font: 600 clamp(18px, 1.5vw, 22px)/1.25 "Funnel Sans", sans-serif; letter-spacing: -.005em; color: var(--ink); }
+.hero .lede { font: 400 clamp(21px, 1.9vw, 28px)/1.22 "Funnel Sans", sans-serif; max-width: 24ch; }
 .when { display: flex; flex-wrap: wrap; gap: 16px 40px; margin-top: 32px; padding-top: 18px; border-top: 1.5px solid var(--ink); width: fit-content; max-width: 100%; }
 .when dd { font: 400 clamp(24px, 2.3vw, 34px)/1.05 "Funnel Display", sans-serif; letter-spacing: -.025em; margin-top: 8px; white-space: nowrap; }
 .when dt { color: var(--ink-2); }
@@ -67,6 +68,8 @@ a { color: inherit; }
 .stage { position: relative; height: min(84vh, 780px); }
 .plane { position: absolute; inset: 0; transform: scale(calc(1 + var(--p, 0) * var(--z))); opacity: calc(1 - var(--p, 0) * var(--f)); transform-origin: 50% 50%; will-change: transform, opacity; pointer-events: none; }
 .stk { position: absolute; filter: drop-shadow(0 18px 22px rgba(5,39,43,.2)); }
+.print { position: absolute; background: #FEFEFE; padding: 10px 10px 10px; box-shadow: 0 18px 30px -12px rgba(5,39,43,.35); }
+.print img { width: 100%; aspect-ratio: 1; object-fit: cover; }
 .cue { position: absolute; left: 50%; bottom: 22px; translate: -50% 0; opacity: calc(1 - var(--p, 0) * 5); }
 .cue::after { content: ""; display: block; width: 1px; height: 28px; margin: 8px auto 0; background: var(--ink-2); animation: cue 1.8s ease-in-out infinite; transform-origin: top; }
 @keyframes cue { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
@@ -87,7 +90,10 @@ a { color: inherit; }
 .ch { padding-top: 152px; padding-bottom: 40px; position: relative; }
 .ch-head { display: grid; grid-template-columns: auto 1fr; gap: 0 40px; align-items: end; }
 .ch-num { font: 400 clamp(120px, 15vw, 232px)/.78 "Funnel Display", sans-serif; letter-spacing: -.07em; }
-.ch-head h2 { font-size: clamp(56px, 7.4vw, 120px); line-height: .9; letter-spacing: -.05em; }
+.ch-head { position: relative; }
+.ch-head h2 { font-size: clamp(48px, 6vw, 96px); line-height: .92; letter-spacing: -.05em; max-width: 12ch; }
+.friend { position: absolute; right: 0; bottom: -40px; height: clamp(160px, 20vw, 300px); width: auto; filter: drop-shadow(0 16px 18px rgba(5,39,43,.22)); transition: transform .5s cubic-bezier(.3,1.5,.5,1); }
+.friend:hover { transform: rotate(-4deg) scale(1.04); }
 .ch-head .k { grid-column: 2; margin-top: 18px; }
 .first { grid-column: 2; justify-self: start; margin-top: 22px; font: 500 15px/1 "Funnel Sans", sans-serif; padding: 11px 16px; border-radius: 2px; background: var(--ink); color: var(--white); }
 .first::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #40E0D0; margin-right: 10px; vertical-align: 1px; box-shadow: 0 0 0 3px rgba(64,224,208,.25); }
@@ -118,6 +124,11 @@ a { color: inherit; }
 .marks .im { display: block; padding: 48px 44px; }
 .marks dl { display: grid; gap: 26px; height: 100%; align-content: center; }
 .marks dd { font: 400 clamp(22px, 2vw, 30px)/1.15 "Funnel Display", sans-serif; letter-spacing: -.02em; margin-top: 6px; }
+.plate .im.photo { display: block; }
+.plate .im.photo img { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; filter: none; }
+.plate:hover .im.photo img { transform: scale(1.03); }
+.plate .im.flip img { transform: scaleX(calc(1 - var(--m, 0) * 2)); transition: transform 1s cubic-bezier(.6,0,.2,1); }
+.plate:hover .im.flip img { transform: scaleX(calc(1 - var(--m, 0) * 2)); }
 .plate:hover .im img { transform: scale(1.05) rotate(-2deg); }
 
 /* the little people walk across the chapter as you scroll */
@@ -130,9 +141,6 @@ a { color: inherit; }
 .mirror .glass { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #0B3439; border-radius: 2px; }
 .mirror .glass img { width: 100%; height: 100%; object-fit: cover; clip-path: inset(100% 0 0 0); transform: scale(1.12); transition: clip-path 1.3s cubic-bezier(.7,0,.2,1), transform 1.8s cubic-bezier(.2,.7,.2,1); }
 .mirror .glass.in img { clip-path: inset(0); transform: none; }
-.reflect { display: grid; place-items: end center; height: 100%; }
-.reflect img { width: 78%; -webkit-box-reflect: below 0 linear-gradient(transparent 52%, rgba(255,255,255,.28)); transform: scaleX(calc(1 - var(--m, 0) * 2)); transition: transform .9s cubic-bezier(.6,0,.2,1); filter: drop-shadow(0 18px 22px rgba(0,0,0,.35)); }
-.reflect-wrap { height: 560px; padding-bottom: 200px; }
 
 /* 4 · the evening, travelling sideways (8D) */
 .eve { position: relative; }
@@ -183,6 +191,7 @@ a { color: inherit; }
 
 footer { padding: 40px var(--gut) 48px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 40px; font-size: 15px; color: rgba(254,254,254,.8); }
 footer .logo { height: 16px; }
+footer .credits { flex-basis: 100%; font-size: 13px; color: rgba(254,254,254,.6); }
 footer a { color: var(--white); }
 
 /* draft marker, for review only */
@@ -211,7 +220,6 @@ html.flat .open { --e: 1 !important; height: 70vw; }
   .ch-head { grid-template-columns: 1fr; } .ch-head .k, .first { grid-column: 1; }
   .ch-body, .mirror, .eve-head, .uni, .close-grid, .plates { grid-template-columns: 1fr; gap: 32px; }
   .ch { padding-top: 104px; } .plates { margin-top: 64px; }
-  .reflect-wrap { height: 420px; padding-bottom: 140px; }
   .uni .coat { height: 360px; }
   .facts { grid-template-columns: 1fr 1fr; }
   .walkers img { height: 100px; } .walkers { height: 110px; }
@@ -236,14 +244,14 @@ html.flat .open { --e: 1 !important; height: 70vw; }
   <section class="hero" id="hero" data-scrub>
     <div class="pin">
       <div class="hero-copy">
-        <p class="k">An evening · Frontier Phenomenology @ Miami Art Week</p>
+        <p class="eyebrow">Frontier Phenomenology @ Miami Art Week</p>
         <h1 class="d fr"><span>Seeing</span><span>Things</span></h1>
-        <p class="lede">An evening with two psychedelics science has never mapped.</p>
+        <p class="lede">An evening exploring two novel psychedelics that science has yet to map.</p>
         <dl class="when"><div><dt class="k">When</dt><dd>Sun, Dec 6 · 6 pm</dd></div><div><dt class="k">Where</dt><dd>Air Mia, Miami</dd></div></dl>
         <div class="acts"><a class="btn" href="#rsvp">RSVP <span class="ar">→</span></a><span class="free">Free for Sensoria members</span><a class="lnk" href="#evening">The evening</a></div>
       </div>
       <div class="stage" aria-hidden="true">
-        <div class="plane" style="--z:.1;--f:.2"><img class="stk" src="media/boophone-flower.png" alt="" style="right:2%;top:2%;width:40%"></div>
+        <div class="plane" style="--z:.1;--f:.2"><figure class="print" style="right:4%;top:4%;width:34%"><img src="media/boophone-flower-photo.jpg" alt=""></figure></div>
         <div class="plane" style="--z:.6;--f:.8"><img class="stk" src="media/lanmaoa-specimen.png" alt="" style="left:6%;top:16%;width:50%"></div>
         <div class="plane" style="--z:1.3;--f:1.2"><img class="stk" src="media/hand-mirror.png" alt="" style="right:4%;bottom:6%;width:42%"></div>
         <div class="plane" style="--z:2.4;--f:1.6"><img class="stk" src="media/figurines.png" alt="" style="left:2%;bottom:2%;width:56%"></div>
@@ -265,7 +273,8 @@ html.flat .open { --e: 1 !important; height: 70vw; }
   <section class="ch wrap" id="studies">
     <div class="ch-head rv">
       <span class="ch-num d fr">01</span>
-      <h2 class="d">The little people</h2>
+      <h2 class="d">Say hello to my little friend(s)</h2>
+      <img class="friend" src="media/friend-figurine.png" alt="A tiny figurine in a white tuxedo proudly holding a mushroom">
       <p class="k"><i>Lanmaoa asiatica</i> &nbsp;·&nbsp; Yunnan, China</p>
       <p class="first">World first · The first full study of what it does to the mind</p>
     </div>
@@ -293,22 +302,22 @@ html.flat .open { --e: 1 !important; height: 70vw; }
     <div class="wrap">
       <div class="ch-head rv">
         <span class="ch-num d fr">02</span>
-        <h2 class="d fr">The mirror</h2>
+        <h2 class="d fr">Reflections from beyond</h2>
         <p class="k"><i style="color:#FEFEFE">Boophone disticha</i> &nbsp;·&nbsp; Southern Africa</p>
         <p class="first">World first · The first full study of what it does to the mind</p>
       </div>
       <div class="mirror">
         <div class="glass" id="glass"><img src="media/boophone-mirror.jpg" alt="An antique hand mirror reflecting a spherical pink-red Boophone flower head"></div>
         <div class="txt rv">
-          <h3 class="d" style="font-size:clamp(36px,3.4vw,56px);line-height:1;letter-spacing:-.035em;max-width:13ch">A bulb used to call on the ancestors</h3>
+          <h3 class="d" style="font-size:clamp(36px,3.4vw,56px);line-height:1;letter-spacing:-.035em;max-width:14ch">A bulb reported to call ancestors, but only through mirrors</h3>
           <p style="font-size:21px;margin-top:24px;max-width:40ch">Across Southern Africa, healers use the bulb of <i>Boophone disticha</i> to contact ancestral spirits. Some describe visions that appear in mirrors. <span class="src">Eli's account, with permission</span></p>
           <p style="font-size:21px;margin-top:18px;max-width:40ch">Almost nothing is known about how it affects consciousness and the brain. Sensoria's study will be the first to measure it.</p>
           <p class="night"><b>On the night:</b> photographs and notes from fieldwork in the highlands of Lesotho, by E.S. Elster.</p>
         </div>
       </div>
       <div class="plates">
-        <figure class="plate rv"><div class="im"><img src="media/boophone-plant.png" alt="A Boophone disticha plant: a papery bulb and a fan of grey-green leaves"></div><figcaption class="cap"><b>Fig. 4</b><i>Boophone disticha</i>. A fan of leaves from a papery bulb that sits above the ground.</figcaption></figure>
-        <figure class="plate" id="refl"><div class="im reflect-wrap"><div class="reflect"><img src="media/boophone-flower.png" alt="The spherical flower head of Boophone disticha, mirrored"></div></div><figcaption class="cap"><b>Fig. 5</b>The flower head, a sphere of slender red flowers. And its reflection.</figcaption></figure>
+        <figure class="plate rv"><div class="im photo"><img src="media/boophone-habitus.jpg" alt="A Boophone disticha plant: a fan of grey-green leaves rising from a papery bulb"></div><figcaption class="cap"><b>Fig. 4</b><i>Boophone disticha</i>. A fan of leaves from a papery bulb that sits above the ground. Photo: JMK, CC BY-SA 3.0, Wikimedia Commons.</figcaption></figure>
+        <figure class="plate" id="refl"><div class="im photo flip"><img src="media/boophone-stalk.jpg" alt="The flower head of Boophone disticha on its stalk, rising from the bulb"></div><figcaption class="cap"><b>Fig. 5</b>The flower head on its stalk. Keep scrolling: it turns to its reflection. Photo: SAplants, CC BY-SA 4.0, Wikimedia Commons.</figcaption></figure>
       </div>
     </div>
   </section>
@@ -328,8 +337,8 @@ html.flat .open { --e: 1 !important; height: 70vw; }
   </section>
 
   <div class="band" aria-hidden="true"><div class="band-row">
-    <span>Seeing Things</span><img src="media/lanmaoa-specimen.png" alt=""><span>Miami Art Week</span><img src="media/hand-mirror.png" alt=""><span>Free for members</span><img src="media/boophone-flower.png" alt=""><span>December 6</span><img src="media/figurines.png" alt="">
-    <span>Seeing Things</span><img src="media/lanmaoa-specimen.png" alt=""><span>Miami Art Week</span><img src="media/hand-mirror.png" alt=""><span>Free for members</span><img src="media/boophone-flower.png" alt=""><span>December 6</span><img src="media/figurines.png" alt="">
+    <span>Seeing Things</span><img src="media/lanmaoa-specimen.png" alt=""><span>Miami Art Week</span><img src="media/hand-mirror.png" alt=""><span>Free for members</span><img src="media/friend-figurine.png" alt=""><span>December 6</span><img src="media/figurines.png" alt="">
+    <span>Seeing Things</span><img src="media/lanmaoa-specimen.png" alt=""><span>Miami Art Week</span><img src="media/hand-mirror.png" alt=""><span>Free for members</span><img src="media/friend-figurine.png" alt=""><span>December 6</span><img src="media/figurines.png" alt="">
   </div></div>
 
   <!-- 6 · Also on the night -->
@@ -363,6 +372,7 @@ html.flat .open { --e: 1 !important; height: 70vw; }
   <img class="logo" src="media/sensoria-logo.png" alt="Sensoria">
   <span>Seeing Things is hosted by Sensoria Research. An evening of talks, art and music. No substances are provided or used at this event.</span>
   <a href="https://sensoriaresearch.org">sensoriaresearch.org</a>
+  <span class="credits">Boophone photographs: Hans Hillewaert, JMK and SAplants, CC BY-SA, via Wikimedia Commons. Figurine and mushroom images are illustrations.</span>
 </footer>
 <div class="draft">Draft · date, times, speakers and sources to confirm</div>
 
