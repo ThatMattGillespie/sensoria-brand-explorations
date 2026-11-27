@@ -102,7 +102,7 @@ a { color: inherit; }
 .open { position: relative; margin-top: 72px; height: min(80vh, 800px); --e: 0; }
 .open .ph { position: absolute; inset: 0; overflow: hidden; background: var(--paper-2); clip-path: inset(0 calc((1 - var(--e)) * var(--gut)) round calc((1 - var(--e)) * 4px)); }
 .open img { width: 100%; height: 100%; object-fit: cover; transform: scale(calc(1.12 - var(--e) * .12)); }
-.open .ph.warm { background: linear-gradient(#EFE2CF 0%, #EDE0CB 62%, #E3D4BD 100%); }
+.open .ph.warm { background: linear-gradient(#F0EADF 0%, #F2ECE0 62%, #EEE8DA 100%); }
 .open img.contain { object-fit: contain; -webkit-mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent), linear-gradient(transparent, #000 10%, #000 90%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent), linear-gradient(transparent, #000 10%, #000 90%, transparent); mask-composite: intersect; }
 .cap { font: 13px/1.4 "Funnel Sans", sans-serif; color: var(--ink-2); margin-top: 14px; }
 .cap b { font-weight: 500; color: var(--ink); margin-right: 8px; }
@@ -127,8 +127,6 @@ a { color: inherit; }
 .plate .im.photo { display: block; }
 .plate .im.photo img { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; filter: none; }
 .plate:hover .im.photo img { transform: scale(1.03); }
-.plate .im.flip img { transform: scaleX(calc(1 - var(--m, 0) * 2)); transition: transform 1s cubic-bezier(.6,0,.2,1); }
-.plate:hover .im.flip img { transform: scaleX(calc(1 - var(--m, 0) * 2)); }
 .plate:hover .im img { transform: scale(1.05) rotate(-2deg); }
 
 /* the little people walk across the chapter as you scroll */
@@ -317,7 +315,7 @@ html.flat .open { --e: 1 !important; height: 70vw; }
       </div>
       <div class="plates">
         <figure class="plate rv"><div class="im photo"><img src="media/boophone-habitus.jpg" alt="A Boophone disticha plant: a fan of grey-green leaves rising from a papery bulb"></div><figcaption class="cap"><b>Fig. 4</b><i>Boophone disticha</i>. A fan of leaves from a papery bulb that sits above the ground. Photo: JMK, CC BY-SA 3.0, Wikimedia Commons.</figcaption></figure>
-        <figure class="plate" id="refl"><div class="im photo flip"><img src="media/boophone-stalk.jpg" alt="The flower head of Boophone disticha on its stalk, rising from the bulb"></div><figcaption class="cap"><b>Fig. 5</b>The flower head on its stalk. Keep scrolling: it turns to its reflection. Photo: SAplants, CC BY-SA 4.0, Wikimedia Commons.</figcaption></figure>
+        <figure class="plate" id="refl"><div class="im photo"><img src="media/boophone-stalk.jpg" alt="The flower head of Boophone disticha on its stalk, rising from the bulb"></div><figcaption class="cap"><b>Fig. 5</b>The flower head on its stalk, rising from the bulb. Photo: SAplants, CC BY-SA 4.0, Wikimedia Commons.</figcaption></figure>
       </div>
     </div>
   </section>
@@ -395,7 +393,7 @@ html.flat .open { --e: 1 !important; height: 70vw; }
   const hero = document.getElementById('hero'), sent = document.getElementById('why'), words = [...sent.querySelectorAll('.w')];
   const open1 = document.getElementById('open1');
   const eve = document.getElementById('evening'), track = document.getElementById('track');
-  const walkers = document.querySelector('.walkers'), refl = document.getElementById('refl');
+  const walkers = document.querySelector('.walkers');
 
   const layout = () => {
     root.classList.toggle('flat', flat());
@@ -415,7 +413,6 @@ html.flat .open { --e: 1 !important; height: 70vw; }
     eve.style.setProperty('--p', ep.toFixed(4));
     if (!f) track.style.transform = `translate3d(${(-ep * Math.max(0, track.scrollWidth - innerWidth)).toFixed(1)}px,0,0)`;
     walkers.style.setProperty('--w', pass(walkers).toFixed(3));
-    refl.style.setProperty('--m', pass(refl) > .45 ? 1 : 0);
     // seeing things: the fringe widens with scroll speed, then settles
     if (!reduce) { const v = Math.abs(scrollY - lastY); lastY = scrollY; ab = Math.max(1.5, Math.min(9, ab * .82 + v * .09)); root.style.setProperty('--ab', ab.toFixed(2) + 'px'); if (ab > 1.6) raf = requestAnimationFrame(update); }
   };
